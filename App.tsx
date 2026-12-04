@@ -1,14 +1,19 @@
-import { View, Text } from 'react-native';
+import { useState } from 'react';
+import { View, Text, Button } from 'react-native';
 
 export default function App() {
+  const [mensaje, setMensaje] = useState<string>('');
+
   return (
     <View>
-      <View>
-        <Text>MI PERFIL</Text>
-        <Text>Nombre: Ana Pérez</Text>
-        <Text>Curso: Segundo BGU</Text>
-        <Text>Especialidad: Desarrollo de Software</Text>
-      </View>
+      <Text>BIENVENIDO A MI APP</Text>
+
+      <Button
+        title="Ingresar"
+        onPress={() => setMensaje('Has ingresado correctamente')}
+      />
+
+      <Text>{mensaje}</Text>
     </View>
   );
 }
